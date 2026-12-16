@@ -1,4 +1,4 @@
-# layered-agent-instructions
+# Resolving layered instructions for coding agents
 
 A pure-stdlib Python implementation of the **three-layer context system**
 used by modern coding agents: repository-wide instructions, path-scoped
@@ -42,18 +42,7 @@ and measure, in tokens — why layering beats one giant always-loaded config.
 
 ## How resolution works
 
-```mermaid
-flowchart TD
-    T[Target file + optional agent] --> R[InstructionResolver]
-    R --> L1[Layer 1: repo.md\nalways loaded]
-    R --> L2{applyTo glob\nmatches target?}
-    L2 -- yes --> P[Layer 2: path-scoped rules]
-    L2 -- no --> X[skipped: zero tokens]
-    R --> L3[Layer 3: agent persona\n+ tool allowlist]
-    L1 --> B[ContextBundle\nassembled prompt + token estimate]
-    P --> B
-    L3 --> B
-```
+![Resolving layered instructions for coding agents · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
